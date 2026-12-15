@@ -28,6 +28,7 @@ BASE_URL=http://localhost:8000 python3 build.py && cd dist && python3 -m http.se
 - Yayınlamak için: `python3 tools/make_bundle_sql.py` → `private/premium_bundle.sql` üretir; Supabase SQL Editor'de çalıştırın. Modül `premium_assets` tablosunda, RLS ile yalnızca Premium üyeye okunur.
 - Premium varlıkları: `private/plib-premium.js` (ana, Storage `premium` bucket'ı + tablo yedeği) ve `private/plib-premium-intel.js` (Network Intelligence Reports; yalnızca `premium_assets` tablosu, `name='plib-premium-intel'`). Bundle ikisini de üretir.
 - Premium kodunu değiştirirseniz SQL'i yeniden üretip çalıştırın.
+- Eğitim: `private/egitim-network.html` (Network Uzmanlığı 101, tek dosyalık interaktif HTML; **gitignore'da**) `premium_assets` tablosuna `name='egitim-network'` olarak yüklenir; `/{dil}/tools/egitim/` sayfası içeriği yalnızca Premium üyeye (RLS) getirip `iframe srcdoc` içinde gösterir. Eğitimi güncellemek için dosyayı değiştirin, `python3 tools/make_bundle_sql.py` çalıştırıp SQL'i yeniden yükleyin; site deploy'u gerekmez.
 - Not: repo herkese açık olduğu sürece geçmiş commit'lerdeki eski (tam) Premium kodu görülebilir; tam koruma için repoyu özel (private) yapın.
 
 

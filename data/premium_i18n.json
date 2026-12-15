@@ -221,7 +221,13 @@
       "tool_intel_name": "Network Intelligence Reports",
       "tool_intel_desc": "Birden çok cihaz config'ini yükle; envanter, port, VLAN ve güvenlik skorunu tek raporda topla, önceki çalıştırmayla karşılaştır, CSV/Excel/PDF indir.",
       "pg_intel_f": "Kilitli",
-      "pg_intel_p": "Çoklu cihaz yönetim raporu: port/VLAN envanteri, güvenlik skoru, önceki çalıştırmayla değişiklik karşılaştırması, CSV/Excel/PDF"
+      "pg_intel_p": "Çoklu cihaz yönetim raporu: port/VLAN envanteri, güvenlik skoru, önceki çalıştırmayla değişiklik karşılaştırması, CSV/Excel/PDF",
+      "tool_egitim_name": "Network Uzmanlığı 101 — Eğitim",
+      "tool_egitim_desc": "Sıfırdan alan yönetimine 15 bölümlük interaktif network eğitimi: OSI'den FortiGate/Cisco ilk kurulumuna, VoIP, Wi-Fi, güvenlik ve otomasyona; canlı laboratuvarlar, quiz, sözlük ve ilerleme takibi.",
+      "pg_egitim_f": "Kilitli",
+      "pg_egitim_p": "15 bölümlük interaktif eğitim: laboratuvarlar, quiz, sözlük, ilerleme takibi (içerik Türkçe)",
+      "p_egt_full": "Tam ekran aç (yeni sekme)",
+      "p_egt_title": "Network Uzmanlığı 101 — Eğitim"
     },
     "en": {
       "pg_nav": "Premium",
@@ -444,7 +450,13 @@
       "tool_intel_name": "Network Intelligence Reports",
       "tool_intel_desc": "Upload configs from many devices; get inventory, port, VLAN and security score in one report, compare with your previous run, and export CSV/Excel/PDF.",
       "pg_intel_f": "Locked",
-      "pg_intel_p": "Multi-device management report: port/VLAN inventory, security score, change comparison with the previous run, CSV/Excel/PDF"
+      "pg_intel_p": "Multi-device management report: port/VLAN inventory, security score, change comparison with the previous run, CSV/Excel/PDF",
+      "tool_egitim_name": "Network Expertise 101 — Course",
+      "tool_egitim_desc": "A 15-section interactive network course, from zero to field-ready: OSI, cabling, VLAN/STP, routing, services, Wi-Fi, VoIP, security, first-time FortiGate/Cisco setup and automation, with live labs, a quiz and a glossary. Course content is in Turkish.",
+      "pg_egitim_f": "Locked",
+      "pg_egitim_p": "15-section interactive course: live labs, quiz, glossary, progress tracking (content in Turkish)",
+      "p_egt_full": "Open full screen (new tab)",
+      "p_egt_title": "Network Expertise 101 — Course"
     },
     "ar": {
       "pg_nav": "بريميوم",
@@ -667,7 +679,13 @@
       "tool_intel_name": "تقارير ذكاء الشبكة",
       "tool_intel_desc": "ارفع إعدادات عدة أجهزة؛ احصل على المخزون والمنافذ وVLAN ودرجة الأمان في تقرير واحد، وقارنه بالتشغيل السابق، ثم صدّر CSV/Excel/PDF.",
       "pg_intel_f": "مقفل",
-      "pg_intel_p": "تقرير إداري لعدة أجهزة: مخزون المنافذ وVLAN ودرجة الأمان ومقارنة التغييرات مع التشغيل السابق وتصدير CSV/Excel/PDF"
+      "pg_intel_p": "تقرير إداري لعدة أجهزة: مخزون المنافذ وVLAN ودرجة الأمان ومقارنة التغييرات مع التشغيل السابق وتصدير CSV/Excel/PDF",
+      "tool_egitim_name": "احتراف الشبكات 101 — دورة تدريبية",
+      "tool_egitim_desc": "دورة شبكات تفاعلية من 15 قسمًا، من الصفر إلى العمل الميداني: OSI والكابلات وVLAN/STP والتوجيه والخدمات وWi-Fi وVoIP والأمان وأول إعداد لأجهزة FortiGate/Cisco والأتمتة، مع مختبرات حية واختبار ومسرد. محتوى الدورة باللغة التركية.",
+      "pg_egitim_f": "مقفل",
+      "pg_egitim_p": "دورة تفاعلية من 15 قسمًا: مختبرات حية واختبار ومسرد وتتبع التقدم (المحتوى بالتركية)",
+      "p_egt_full": "فتح بملء الشاشة (تبويب جديد)",
+      "p_egt_title": "احتراف الشبكات 101 — دورة تدريبية"
     }
   }
 }

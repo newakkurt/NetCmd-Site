@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """private/*.js premium modüllerini Supabase'e yüklemek için SQL üretir (private/premium_bundle.sql).
-Varlıklar: plib-premium (ana), plib-premium-intel (Network Intelligence Reports). Mevcut olanlar yüklenir.
+Varlıklar: plib-premium (ana), plib-premium-intel (Network Intelligence Reports), egitim-network (Network Uzmanlığı 101 eğitimi, HTML). Mevcut olanlar yüklenir.
 Çıktı Premium kodunu içerir: GitHub'a push ETMEYİN (private/ .gitignore'dadır).
 Her kod değişikliğinden sonra yeniden üretip Supabase SQL Editor'de çalıştırın."""
 import hashlib
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-ASSETS = ["plib-premium", "plib-premium-intel"]
+ASSETS = [("plib-premium", ".js"), ("plib-premium-intel", ".js"), ("egitim-network", ".html")]
 head = """-- NetCmd Premium modülleri (yalnızca Premium üyelere okunabilir). Supabase SQL Editor'de çalıştırın.
 create table if not exists public.premium_assets (
   name text primary key,
@@ -24,8 +24,8 @@ create policy premium_assets_read on public.premium_assets for select to authent
 );
 """
 body = ""
-for name in ASSETS:
-    f = root / "private" / (name + ".js")
+for name, ext in ASSETS:
+    f = root / "private" / (name + ext)
     if not f.exists():
         print("atlandı (yok):", f.name)
         continue
