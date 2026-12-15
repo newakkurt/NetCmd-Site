@@ -540,10 +540,32 @@
     });
   }
 
+  /* ---------- 8) Eğitim (Network Uzmanlığı 101): içerik yalnızca Premium üyeye premium_assets (RLS) üzerinden verilir ---------- */
+  function renderEgitim(plan) {
+    if (!plan.premium || !plan.sb) { app.innerHTML = planBar(plan) + upsell(T.p_locked); return; }
+    app.innerHTML = '<div class="note">' + esc(T.p_pro_loading) + '</div>';
+    plan.sb.from('premium_assets').select('code').eq('name', 'egitim-network').maybeSingle().then(function (r) {
+      var html = r && r.data && r.data.code;
+      plan.pro = !!html;
+      if (!html) { app.innerHTML = planBar(plan); return; }
+      app.innerHTML = planBar(plan) +
+        '<p><button class="btn sec" id="egt-full" type="button">' + esc(T.p_egt_full) + '</button></p>' +
+        '<iframe id="egt-frame" title="' + esc(T.p_egt_title) + '" sandbox="allow-scripts allow-same-origin allow-popups" ' +
+        'style="width:100%;height:calc(100vh - 160px);min-height:600px;border:1px solid #30363d;border-radius:10px;background:#0d1117"></iframe>';
+      $('egt-frame').srcdoc = html;
+      $('egt-full').addEventListener('click', function () {
+        var u = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+        window.open(u, '_blank');
+        setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+      });
+    }).catch(function () { plan.pro = false; app.innerHTML = planBar(plan); });
+  }
+
   getPlan(function (plan) {
     function go() {
       try {
         if (tool === 'premium') renderPremiumPage(plan);
+        else if (tool === 'egitim') renderEgitim(plan);
         else if (tool === 'aud') renderAuditor(plan);
         else if (tool === 'trouble') renderTrouble(plan);
         else if (tool === 'comp') renderCompliance(plan);
@@ -555,7 +577,7 @@
         app.innerHTML = '<div class="msg err">' + esc(String(e && e.message || e)) + '</div>';
       }
     }
-    if (tool === 'premium' || !plan.premium) { plan.pro = false; go(); return; }
+    if (tool === 'premium' || tool === 'egitim' || !plan.premium) { plan.pro = false; go(); return; }
     app.innerHTML = '<div class="note">' + esc(T.p_pro_loading) + '</div>';
     loadPro(plan, function (ok) {
       plan.pro = ok;
